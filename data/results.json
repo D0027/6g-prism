@@ -1,0 +1,160 @@
+{
+  "config": {
+    "M": 8,
+    "K": 4,
+    "SIDE": 12,
+    "P_DBM": 30.0,
+    "BW": 10000000.0,
+    "NF": 7.0,
+    "FC": 3500000000.0,
+    "BLOCK_DB": 30.0,
+    "BS": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "RIS": [
+      40.0,
+      10.0,
+      6.0
+    ],
+    "AREA": [
+      32.0,
+      58.0,
+      -12.0,
+      4.0
+    ],
+    "K_BR": 10.0,
+    "K_RU": 3.0,
+    "STEPS": 6000,
+    "BATCH": 512,
+    "L_STEPS": 5000,
+    "L_BATCH": 128,
+    "T": 10,
+    "TEST": 2000,
+    "ITERS": 300,
+    "RESTARTS": 3
+  },
+  "smoke": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16",
+  "scale": [
+    2.5515917513985187e-05,
+    0.5570871829986572
+  ],
+  "test": [
+    {
+      "method": "no RIS",
+      "sum_rate": 2.8817,
+      "p10_sum_rate": 2.0123,
+      "worst_user_rate": 0.3844
+    },
+    {
+      "method": "random phases",
+      "sum_rate": 4.5314,
+      "p10_sum_rate": 3.4448,
+      "worst_user_rate": 0.5965
+    },
+    {
+      "method": "split surface",
+      "sum_rate": 4.9351,
+      "p10_sum_rate": 3.9278,
+      "worst_user_rate": 0.6532
+    },
+    {
+      "method": "position network",
+      "sum_rate": 8.6976,
+      "p10_sum_rate": 6.4507,
+      "worst_user_rate": 0.5338
+    },
+    {
+      "method": "CSI network",
+      "sum_rate": 9.5979,
+      "p10_sum_rate": 7.4863,
+      "worst_user_rate": 0.3983
+    },
+    {
+      "method": "CSI network + 50 steps",
+      "sum_rate": 11.9342,
+      "p10_sum_rate": 10.1722,
+      "worst_user_rate": 0.9341
+    },
+    {
+      "method": "tuned optimiser (10 steps)",
+      "sum_rate": 10.865,
+      "p10_sum_rate": 9.1883,
+      "worst_user_rate": 0.8187
+    },
+    {
+      "method": "learned optimiser (10 steps)",
+      "sum_rate": 11.4603,
+      "p10_sum_rate": 9.6922,
+      "worst_user_rate": 0.8611
+    },
+    {
+      "method": "learned optimiser + 20 steps",
+      "sum_rate": 11.7946,
+      "p10_sum_rate": 10.0548,
+      "worst_user_rate": 0.9485
+    },
+    {
+      "method": "optimiser (300 steps x 3)",
+      "sum_rate": 12.1628,
+      "p10_sum_rate": 10.4574,
+      "worst_user_rate": 0.9981
+    }
+  ],
+  "steps_to_95": {
+    "target": 11.497,
+    "learned": null,
+    "learned_at_10": 11.46,
+    "tuned_at_10": 10.865,
+    "tuned_lr": 0.6,
+    "random_start": 21,
+    "split_start": 20,
+    "network_start": 15
+  },
+  "timing": {
+    "network_ms": 1.48,
+    "learned_10_steps_ms": 55.91,
+    "optimiser_ms": 4796.28
+  },
+  "quantisation": {
+    "learned optimiser (10 steps) | 1 bit": 8.895,
+    "learned optimiser (10 steps) | 2 bit": 10.701,
+    "learned optimiser (10 steps) | 3 bit": 11.258,
+    "CSI network | 1 bit": 8.292,
+    "CSI network | 2 bit": 9.158,
+    "CSI network | 3 bit": 9.501,
+    "optimiser (300 steps x 3) | 1 bit": 9.438,
+    "optimiser (300 steps x 3) | 2 bit": 11.363,
+    "optimiser (300 steps x 3) | 3 bit": 11.955,
+    "split surface | 1 bit": 4.899,
+    "split surface | 2 bit": 4.931,
+    "split surface | 3 bit": 4.931
+  },
+  "csi_error": {
+    "CSI network | 0.0": 9.598,
+    "learned optimiser (10 steps) | 0.0": 11.46,
+    "optimiser (300 steps x 3) | 0.0": 11.95,
+    "position network | 0.0": 8.698,
+    "CSI network | 0.03": 9.571,
+    "learned optimiser (10 steps) | 0.03": 11.331,
+    "optimiser (300 steps x 3) | 0.03": 11.823,
+    "position network | 0.03": 8.698,
+    "CSI network | 0.1": 9.525,
+    "learned optimiser (10 steps) | 0.1": 11.044,
+    "optimiser (300 steps x 3) | 0.1": 11.516,
+    "position network | 0.1": 8.698,
+    "CSI network | 0.3": 9.369,
+    "learned optimiser (10 steps) | 0.3": 10.382,
+    "optimiser (300 steps x 3) | 0.3": 10.794,
+    "position network | 0.3": 8.698,
+    "CSI network | 1.0": 8.625,
+    "learned optimiser (10 steps) | 1.0": 8.988,
+    "optimiser (300 steps x 3) | 1.0": 9.304,
+    "position network | 1.0": 8.698
+  },
+  "runtime_min": 22.84
+}
